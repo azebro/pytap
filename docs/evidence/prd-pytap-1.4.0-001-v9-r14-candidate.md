@@ -591,3 +591,49 @@ this bounded cycle; park the release pending a new decision.
 
 No production code, live HA state, energy statistics, PR, or release state
 changed.
+
+## r15 live cutover — 2026-11-29
+
+Candidate `pytap-1.4.0-r15-candidate-20261128T123300Z.zip` was built from commit
+`4df06a5` (37 files, SHA-256
+`ee8e1aeaf7b4b41824ac6c8cae8d5c601a3ad7af4099325fb2e24b487649944a`). Compared
+with the Nov 25 candidate, it differs only in `sensor.py`. It was staged with the
+unchanged exact-#39 rollback archive (`a1f6ec7f…`).
+
+**Preflight (criteria 11 and r15 cutover precondition).** The dev VM went offline
+twice (Nov 28 and 29), and its reboot cleared the first staging directory, so the
+archives were restaged. Read-only preflights at 12:41, 13:02 and 13:22 UTC failed
+the gate (25/26 reporting; d11 daily 0 Wh). The preflight at 13:42:21 and the
+immediate pre-cutover check at 13:43:01 passed: exact #39 (1.2.0), Core 2026.11.3,
+membership fingerprint `e42b73f2…`, 26/26 reporting, every member daily ≥ 1 Wh,
+and all groups within 0.1 Wh (0).
+
+**Cutover.** Graceful deploy completed at 13:43:24 UTC (37 files). The first
+settled report at 13:44:11 UTC showed manifest 1.4.0, 26/26 reporting,
+unchanged membership, and daily aggregate/member differences of 0, 0 and 0 Wh.
+
+**r15 5d(i).** Unformatted states were converted to Wh using
+`unit_of_measurement` and captured at 13:43:05 and 13:44:14 UTC (same local day).
+
+| Group | Daily increment (Wh) | Expected r15 credit | Lifetime increment (Wh) | Expected r15 credit | Abs. diff |
+|---|---:|---:|---:|---:|---:|
+| String C | 11.20 | 11.20 | 11.18 | 11.18 | 0.00 |
+| String D | 23.57 | 23.57 | 23.56 | 23.56 | 0.00 |
+| Installation | 34.77 | 34.77 | 34.74 | 34.74 | 0.00 |
+
+No member counter decreased across this cutover, so 5d(ii) is already satisfied:
+each aggregate increment equals its members' net increment. The baselines read
+from `core.restore_state` came from HA's 13:39:22 periodic dump, about 4 minutes
+before the pre-cutover point, so they are recorded as stale. Expected credit used
+the pre-cutover member values as baselines; exact #39 rebases on every update,
+and the exact match confirms this. The installation lifetime total stayed
+non-decreasing, and no PyTap ERROR/CRITICAL records appeared in the Core log
+after the deploy.
+
+The 24-hour soak clock started at 13:44:11 UTC. It still needs exactly one
+graceful soak restart with 5d(i) around it, then the criterion-12 end-of-day and
+post-midnight checks. Any uncontrolled VM outage counts as an unplanned restart
+and invalidates the soak. Private, machine-local evidence:
+`pytap-live-snapshot-r15-*`, `pytap-states-{pre,post}-cutover-*`,
+`pytap-restore-baselines-pre-cutover-*`, and
+`pytap-live-operation-cutover-20261129T134324Z.json`.
