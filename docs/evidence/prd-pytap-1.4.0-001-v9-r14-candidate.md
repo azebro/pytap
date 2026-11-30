@@ -637,3 +637,35 @@ and invalidates the soak. Private, machine-local evidence:
 `pytap-live-snapshot-r15-*`, `pytap-states-{pre,post}-cutover-*`,
 `pytap-restore-baselines-pre-cutover-*`, and
 `pytap-live-operation-cutover-20261129T134324Z.json`.
+
+### Soak restart — 2026-11-30
+
+The scheduled 11:00 UTC attempt held: four read-only gates (11:02–12:02)
+failed only because d11 was not reporting and had 0 Wh daily. Recorder history
+shows d11 is an intermittent late starter under exact #39 too. **The user
+waived d11 at 12:11 UTC** ("it has sometimes connection issues"). Its daily
+baseline was 0, so it could not dip and the r15 near-zero risk did not apply.
+
+Integrity before the restart: the VM booted at 2026-11-29 12:38:59 UTC, before
+the deploy. Recorder run 178 (deploy, 13:43:14) had run uninterrupted, so
+there was no uncontrolled restart. The gate at 12:11:48 passed with d11 waived:
+manifest 1.4.0, membership `e42b73f2…`, 25/26 reporting, every other member
+≥ 1 Wh, and all groups within 0.1 Wh (0). State and baseline captures were
+taken at 12:11:50–51. The single graceful soak restart completed at
+12:12:09 UTC, opening Recorder run 179 at 12:12:00.
+
+The first settled report (12:12:48) showed 1.4.0, 25/26 reporting (d11
+waived), unchanged membership, and daily differences of 0/0/0 Wh.
+
+| Group | Daily increment (Wh) | Expected r15 credit | Lifetime increment (Wh) | Expected r15 credit | Abs. diff |
+|---|---:|---:|---:|---:|---:|
+| String C | 3.64 | 3.64 | 3.65 | 3.65 | 0.00 |
+| String D | 3.22 | 3.22 | 3.21 | 3.21 | 0.00 |
+| Installation | 6.86 | 6.86 | 6.86 | 6.86 | 0.00 |
+
+No member dipped, and the installation lifetime total stayed non-decreasing.
+The Core log had 0 PyTap ERROR/CRITICAL records across 18 headers since the
+deploy. The criterion-12 end-of-production-day and post-midnight samples
+remain, and soak acceptance comes after 2026-11-30 13:44:11 UTC at the
+earliest. Evidence: `pytap-live-operation-soak-restart-20261130T121209Z.json`,
+`pytap-states-{pre,post}-soak-restart-*`, `pytap-live-snapshot-r15-*soak*`.
