@@ -669,3 +669,21 @@ deploy. The criterion-12 end-of-production-day and post-midnight samples
 remain, and soak acceptance comes after 2026-11-30 13:44:11 UTC at the
 earliest. Evidence: `pytap-live-operation-soak-restart-20261130T121209Z.json`,
 `pytap-states-{pre,post}-soak-restart-*`, `pytap-live-snapshot-r15-*soak*`.
+
+### End-of-production-day sample — 2026-11-30 16:16 UTC
+
+Integrity: Recorder run 179 (the soak restart) is still open, and the host has
+not booted since 2026-11-29 12:38:59 UTC. Snapshot at 16:16:55: manifest
+1.4.0, Core 2026.11.3, membership `e42b73f2…`, 4/26 reporting at dusk.
+Daily aggregates minus members' daily sums (unformatted, Wh): string C
+1,127.89 − 1,127.89, string D 984.91 − 984.91, installation 2,112.80 −
+2,112.80, all **0.0000 Wh**. Waived d11 is the only member with 0 Wh.
+
+Lifetime increments match their members exactly: since the soak restart C
++753.87, D +667.00, installation +1,420.87 Wh; since the pre-cutover capture
+(2026-11-29 13:43) C +1,623.46, D +1,748.83, installation +3,372.29 Wh. All
+differences are 0.0000. The absolute aggregate-minus-member lifetime gap
+(installation 1,074,382.62 Wh) is the inflation left over from the Nov 25/26
+failures, unchanged by 1.4.0; repairing it is out of scope (PYTAP-140-10).
+The Core log had 0 PyTap ERROR/CRITICAL records across 19 headers since the
+deploy. Evidence: `pytap-live-snapshot-r15-eod-*`, `pytap-states-eod-*`.
