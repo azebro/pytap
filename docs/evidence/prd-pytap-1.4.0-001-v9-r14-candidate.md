@@ -687,3 +687,23 @@ differences are 0.0000. The absolute aggregate-minus-member lifetime gap
 failures, unchanged by 1.4.0; repairing it is out of scope (PYTAP-140-10).
 The Core log had 0 PyTap ERROR/CRITICAL records across 19 headers since the
 deploy. Evidence: `pytap-live-snapshot-r15-eod-*`, `pytap-states-eod-*`.
+
+### Post-midnight check — 2026-12-01 00:31 UTC: soak invalidated
+
+Integrity failed. Recorder run 179 (the soak restart) closed at 18:42:59 UTC
+on 2026-11-30. Core then started four more times: run 180 at 18:59:37
+(closed incorrectly), 181 at 19:11:39, 182 at 19:35:14 and 183 at 19:46:47.
+The host rebooted at 19:46:29 UTC. These were uncontrolled restarts outside
+the soak plan, so under criterion 12 this soak run is **invalid**. No control
+action was taken. The reboot also cleared the private staging directory, so
+the helper `snapshot` (and its rollback path) needs restaging.
+
+The read-only post-midnight capture is still informative. Installed sensor.py
+SHA-256 `49606fd6…` matches the r15 candidate, and the manifest is 1.4.0.
+After midnight, daily aggregates and members reset to 0.00 Wh for strings
+C/D and the installation. Lifetime increments since the EOD capture equal
+the member increments exactly (C +0.04, D +0.03, installation +0.07 Wh;
+difference 0.0000), with no member dips, across five unplanned Core starts
+including one incorrectly closed run. The Core log had 0 PyTap
+ERROR/CRITICAL records across 54 headers since the deploy. Acceptance still
+requires a fresh, uninterrupted ≥24 h soak with exactly one graceful restart.
