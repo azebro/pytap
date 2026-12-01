@@ -727,3 +727,24 @@ differences. Integrity markers: Recorder run 183 open since 2026-11-30
 Planned: one graceful restart (12:30 UTC), end-of-day sample (16:15),
 post-midnight sample (2026-12-02 00:30), and the ≥24 h acceptance check
 (2026-12-02 09:00).
+
+#### Soak 2 restart — 2026-12-01 12:32 UTC
+
+Integrity before restart: Recorder run 183 open and host boot 2026-11-30
+19:46:29 UTC, unchanged since the soak started. The gate at 12:31:42 passed
+with 26/26 reporting (d11 waiver not needed), 1.4.0, every member ≥ 1 Wh and
+groups within 0.1 Wh. Captures were taken at 12:31:45–46. The single graceful
+restart completed at 12:32:03 UTC (Recorder run 183 closed at 12:31:47 and
+run 184 opened at 12:31:55). The first settled report at 12:32:51 showed
+1.4.0, 26/26 reporting, membership `e42b73f2…` and 0/0/0 Wh differences.
+
+| Group | Daily increment (Wh) | Expected r15 credit | Lifetime increment (Wh) | Expected r15 credit | Abs. diff |
+|---|---:|---:|---:|---:|---:|
+| String C | 3.71 | 3.71 | 3.69 | 3.69 | 0.00 |
+| String D | 3.33 | 3.33 | 3.35 | 3.35 | 0.00 |
+| Installation | 7.04 | 7.04 | 7.04 | 7.04 | 0.00 |
+
+No member dipped. The Core log had 0 PyTap ERROR/CRITICAL records across 8
+headers since 08:14 UTC. Evidence:
+`pytap-live-operation-soak-restart-20261201T123204Z.json`,
+`pytap-states-soak2-{pre,post}-restart-*`.
