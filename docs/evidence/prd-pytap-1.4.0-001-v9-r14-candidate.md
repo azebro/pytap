@@ -707,3 +707,23 @@ difference 0.0000), with no member dips, across five unplanned Core starts
 including one incorrectly closed run. The Core log had 0 PyTap
 ERROR/CRITICAL records across 54 headers since the deploy. Acceptance still
 requires a fresh, uninterrupted ≥24 h soak with exactly one graceful restart.
+
+### Soak 2 — started 2026-12-01
+
+The user confirmed that the Nov 30 18:43–19:46 UTC restarts were planned
+maintenance and asked for a fresh soak. The reboot had erased the helper's
+run state. The new private helper action `adopt` restored guarded restart and
+rollback without any Core control. It verifies that the installed component
+equals the candidate byte for byte, the host booted after the last file
+write, and the loaded integration is manifest 1.4.0 on Core 2026.11.3. It
+also checks that no other run is deployed. GPT-6.2 Sol and Gemini 4 Carbon
+reviewed it, and all findings were fixed. Run `pytap-live-run-now-4.json`
+was adopted at 08:14:17 UTC.
+
+The soak clock started at **2026-12-01 08:54:59 UTC**, the first snapshot
+with 26/26 reporting, 1.4.0, membership `e42b73f2…` and 0 Wh group
+differences. Integrity markers: Recorder run 183 open since 2026-11-30
+19:46:47 and host boot at 19:46:29 UTC. d11 stays waived by the user.
+Planned: one graceful restart (12:30 UTC), end-of-day sample (16:15),
+post-midnight sample (2026-12-02 00:30), and the ≥24 h acceptance check
+(2026-12-02 09:00).
