@@ -748,3 +748,13 @@ No member dipped. The Core log had 0 PyTap ERROR/CRITICAL records across 8
 headers since 08:14 UTC. Evidence:
 `pytap-live-operation-soak-restart-20261201T123204Z.json`,
 `pytap-states-soak2-{pre,post}-restart-*`.
+
+#### Soak 2 end-of-day sample — 2026-12-01 16:16 UTC
+
+Integrity: Recorder run 184 (soak restart) is still open and the host boot
+is unchanged. Snapshot at 16:16:49: 1.4.0, membership `e42b73f2…`, 0/26
+reporting (after sunset). Daily aggregate minus member sums: C 989.07,
+D 931.77, installation 1,920.84 Wh, all 0.0000 Wh. Lifetime increments
+since the soak restart match their members exactly: C +494.75, D +467.47,
+installation +962.22 Wh. The Core log had 0 PyTap ERROR/CRITICAL records
+across 9 headers since 08:14 UTC. Evidence: `pytap-states-soak2-eod-*`.
