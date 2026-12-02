@@ -768,3 +768,27 @@ local day (differences 0.0000). Lifetime is unchanged overnight since the
 end-of-day capture (aggregate and member increments both +0.00 Wh). The
 Core log had 0 PyTap ERROR/CRITICAL records across 9 headers since 08:14 UTC
 on Dec 1. Evidence: `pytap-states-soak2-post-midnight-*`.
+
+#### Soak 2 final check and acceptance — 2026-12-02 09:01 UTC
+
+Integrity: Recorder run 184 is still open, the host boot is unchanged, and
+more than 24 h have passed since the 08:54:59 start. Snapshot at 09:01:50:
+1.4.0, membership `e42b73f2…`, 26/26 reporting. Daily aggregate minus
+member sums: C 13.63, D 10.23, installation 23.86 Wh, all 0.0000 Wh.
+Lifetime increments match their members exactly: since the soak start C
++1,002.01, D +939.92, installation +1,941.93 Wh; since midnight C +13.65,
+D +10.25, installation +23.90 Wh. The Core log had 0 PyTap ERROR/CRITICAL
+records across 10 headers since Dec 1 08:14 UTC.
+
+**Soak accepted (criterion 12, r15 5d).** Soak 2 ran uninterrupted from
+2026-12-01 08:54:59 to 2026-12-02 09:01:50 UTC, with exactly one graceful
+restart (12:32:03) whose 5d(i) reconciliation was exact. The end-of-day,
+post-midnight and final samples were all exact (0.0000 Wh), and no PyTap
+errors appeared. Deviations: the user waived d11 (intermittent
+connectivity); it reported throughout soak 2 except before dawn.
+Maintenance restarts invalidated soak 1 (Nov 29–30), whose accounting
+stayed exact throughout. Not covered: no member dipped at either restart,
+so the r15 hold branch was exercised only in automated tests (unit,
+native smoke and C7), not live. The pre-existing ~1,074 kWh lifetime gap
+from Nov 25/26 remains (PYTAP-140-10). Release (PYTAP-140-06) needs the
+user's explicit merge/release decision.
