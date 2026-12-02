@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-## [1.4.0] - Unreleased
+## [1.4.0] - 2026-12-02
 
 ### Added
 
