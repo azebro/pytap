@@ -792,3 +792,25 @@ so the r15 hold branch was exercised only in automated tests (unit,
 native smoke and C7), not live. The pre-existing ~1,074 kWh lifetime gap
 from Nov 25/26 remains (PYTAP-140-10). Release (PYTAP-140-06) needs the
 user's explicit merge/release decision.
+
+## Production assessment (read-only) — 2026-12-02
+
+The user confirmed production is `homeassistant.local` (192.168.1.185), and
+its ED25519 key `SHA256:Fma1PWLu…` was pinned. Read-only checks only:
+
+- **Build:** Core 2026.11.3; PyTap manifest 1.2.0. The installed files match
+  repository commit `d9960ae` (2026-06-04) exactly. There is one PyTap entry
+  at **config schema v5** with 26 modules. The upgrade path is therefore
+  `d9960ae`/v5 → 1.4.0/v7, not the #39/v7 path validated on dev.
+- **Inflation:** none. Every string and installation daily and lifetime
+  aggregate equals its members' sum (0.00 Wh). This build's aggregates are
+  plain sums, and the Nov 25/26 failures happened only on dev.
+- **Energy dashboard:** no PyTap entities are configured.
+- **Statistics:** one aggregate-only excess at 2026-03-07 11:00 UTC: the
+  installation sum rose 33,149.2 Wh while its members rose 14,674.1 Wh
+  (about 18.5 kWh excess). Other large hours (2026-03-08, 05-10, 06-14,
+  07-12, 09-13; up to 30.96 kWh/h) match member increments exactly, so they
+  are member-counter jumps from older builds, not aggregate errors, and
+  outside PYTAP-140-10's scope.
+
+Evidence: private `prod-assessment-states-20261202.json`.
