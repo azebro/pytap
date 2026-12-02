@@ -758,3 +758,13 @@ D 931.77, installation 1,920.84 Wh, all 0.0000 Wh. Lifetime increments
 since the soak restart match their members exactly: C +494.75, D +467.47,
 installation +962.22 Wh. The Core log had 0 PyTap ERROR/CRITICAL records
 across 9 headers since 08:14 UTC. Evidence: `pytap-states-soak2-eod-*`.
+
+#### Soak 2 post-midnight sample — 2026-12-02 00:31 UTC
+
+Integrity: Recorder run 184 is still open and the host boot is unchanged.
+Snapshot at 00:31:47: 1.4.0, membership `e42b73f2…`, 0/26 reporting
+(night). All member and aggregate daily values reset to 0.00 Wh for the new
+local day (differences 0.0000). Lifetime is unchanged overnight since the
+end-of-day capture (aggregate and member increments both +0.00 Wh). The
+Core log had 0 PyTap ERROR/CRITICAL records across 9 headers since 08:14 UTC
+on Dec 1. Evidence: `pytap-states-soak2-post-midnight-*`.
