@@ -814,3 +814,42 @@ its ED25519 key `SHA256:Fma1PWLu…` was pinned. Read-only checks only:
   outside PYTAP-140-10's scope.
 
 Evidence: private `prod-assessment-states-20261202.json`.
+
+## Production cutover — 2026-12-02
+
+Plan PU-140-v2 was approved by the user. The offline rehearsal passed 23/23.
+Preflight at 16:21 and 16:31 UTC failed only on quiescence. At 16:41 the
+panels were quiescent, but the check failed on one PyTap ERROR at 16:36:30
+UTC (`Connection error: Connection closed by peer`, a gateway TCP drop at
+dusk; d9960ae reconnects). **The user waived that single logged error.**
+The waived preflight passed at 16:52 (newest power report 1,339 s old); the
+registry snapshot had 324 entities.
+
+The backup `pre-pytap-1.4.0-20261202T1652Z` (slug `a70942e5`) completed:
+49.5 GB compressed, `homeassistant_exclude_database` false, so the 199.5 GB
+SQLite Recorder is included. Staging first failed because the SSH user `adam`
+can't write `/config` (files are root-owned). The write actions then ran
+through passwordless `sudo -n`. Release `pytap.zip` SHA-256 `5ffaf8dc…`,
+37 files, byte-equal to tag `1.4.0`, was staged and verified.
+
+Cutover started 17:10:25 UTC. The Supervisor stop returned `ok` at
+17:11:10. The stopped coordinator Store (26×2 fields) and all 58
+`core.restore_state` Wh values matched the pre-stop capture (0 mismatches).
+The tree was swapped (old code kept at `/config/pytap_preupgrade_d9960ae`)
+and 1.4.0 was RUNNING by 17:11:52.
+
+The postcheck (after RUNNING + 200 s) **passed** every check:
+- entry v7, TCP connection and 26 modules preserved, auto-discovery off,
+  manifest 1.4.0;
+- all 324 existing unique ID → entity ID mappings and their `disabled_by`
+  states unchanged;
+- exactly 104 new entities with the expected (unique_id, domain) pairs;
+- all 58 energy states finite, not restored, and equal to their pre-stop
+  values within 0.1 Wh;
+- groups 13/13/26 exact (installation daily 7,664.34 Wh, lifetime
+  8,545,486.60 Wh);
+- aggregate baselines persisted (13/13/26);
+- no PyTap ERROR/CRITICAL logs since the stop.
+
+Passive watch continues with the first production check on 2026-12-03 at
+10:30 UTC. Evidence: `pu140-{preflight,backup,precutover-capture,cutover,postcheck}-*`.
