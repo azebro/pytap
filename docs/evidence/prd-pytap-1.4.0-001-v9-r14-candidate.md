@@ -853,3 +853,28 @@ The postcheck (after RUNNING + 200 s) **passed** every check:
 
 Passive watch continues with the first production check on 2026-12-03 at
 10:30 UTC. Evidence: `pu140-{preflight,backup,precutover-capture,cutover,postcheck}-*`.
+
+## Production watch — 2026-12-03
+
+The morning check (read-only) ran at 10:30 UTC. Core was RUNNING on 1.4.0
+(entry v7). One graceful Core restart occurred at 07:58 UTC (Recorder run
+909 closed cleanly, run 910 opened, closed_incorrect 0; host not rebooted,
+boot 2026-10-28). It was most likely the restart requested after the user's
+HACS update. 1.4.0 carried energy across that restart correctly. At 10:30
+and 10:51 the only failing check was 25/26 reporting: d11 (`4-C3C867Y`), the
+panel already known to be intermittent (no reports on Nov 30 under
+`d9960ae`). At **11:11 UTC every check passed** with no waiver:
+- 26/26 reporting; all 104 new diagnostic entities populated;
+- daily aggregates equal member sums (C 1,335.57, D 776.30, installation
+  2,111.87 Wh);
+- lifetime increments since the pre-stop capture equal member increments
+  exactly (C +1,335.56, D +776.30, installation +2,111.86 Wh; difference
+  0.0000);
+- lifetime totals equal member sums (installation 8,547,598.46 Wh);
+- 58 energy states finite;
+- 0 PyTap ERROR/CRITICAL in 3,997 log headers since the cutover.
+
+**Production upgrade accepted (PYTAP-140-11).** HACS separately records
+1.4.0 after the user's update; the installed tree still equals tag `1.4.0`.
+The pre-upgrade backup `a70942e5` and old tree `/config/pytap_preupgrade_d9960ae`
+remain available. Evidence: `pu140-morning-check-*`.
